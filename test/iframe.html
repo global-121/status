@@ -3,22 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Test iframe</title>
+  <title>Iframe viewer</title>
   <style>
     main {
       width: min(100%, 480px);
       margin: 0 auto;
     }
+
     form {
       display: flex;
       gap: 0.5rem;
+      margin-bottom: 0.5rem;
     }
+
     input {
       flex: 1;
       min-width: 0;
     }
+
     iframe {
       box-sizing: border-box;
+      width: 100%;
+      border: 1px solid #999;
     }
   </style>
 </head>
@@ -29,12 +35,23 @@
       <input id="url" type="text">
       <button type="submit">Load</button>
     </form>
-    <iframe id="redline" src="" width="480" height="800" style="width:100%" title="Iframe viewer"></iframe>
+    <iframe id="redline" src="" width="480" height="800" title="Iframe viewer"></iframe>
   </main>
   <script>
+    const input = document.getElementById('url');
+    const frame = document.getElementById('redline');
+    const pageUrl = new URL(window.location.href);
+
+    if (pageUrl.searchParams.has('url')) {
+      input.value = pageUrl.searchParams.get('url');
+      frame.setAttribute('src', input.value);
+    }
+
     document.getElementById('url-form').addEventListener('submit', (event) => {
       event.preventDefault();
-      document.getElementById('redline').setAttribute('src', document.getElementById('url').value);
+      const url = new URL(window.location.href);
+      url.searchParams.set('url', input.value);
+      window.location.replace(url.href);
     });
   </script>
 </body>
