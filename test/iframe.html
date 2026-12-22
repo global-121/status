@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test iframe</title>
+  <style>
+    main {
+      width: min(100%, 480px);
+      margin: 0 auto;
+    }
+    form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+    }
+    iframe {
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <form id="url-form">
+      <label for="url">URL</label>
+      <input id="url" type="text">
+      <button type="submit">Load</button>
+    </form>
+    <iframe id="redline" src="" width="480" height="800" style="width:100%" title="Iframe viewer"></iframe>
+  </main>
+  <script>
+    document.getElementById('url-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      document.getElementById('redline').setAttribute('src', document.getElementById('url').value);
+    });
+  </script>
+</body>
+</html>
